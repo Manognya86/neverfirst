@@ -3,11 +3,11 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "darkdocs"
+name = "neverfirst"
 version = "0.1.0"
 description = "Prove which documents in a dot-product vector index no query can ever rank first"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = {text = "MIT"}
 authors = [{name = "Manognya Lokesh Reddy"}]
 keywords = ["vector search", "RAG", "embeddings", "retrieval", "convex hull"]

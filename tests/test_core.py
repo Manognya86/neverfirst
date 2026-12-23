@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from scipy.optimize import linprog
 
-from darkdocs import audit, best_rank
+from neverfirst import audit, best_rank
 
 SQUARE = np.array([[1, 1], [1, -1], [-1, 1], [-1, -1]], float)
 
@@ -62,3 +62,23 @@ def test_exact_duplicate_is_never_strictly_first():
 def test_rejects_bad_input():
     with pytest.raises(ValueError):
         best_rank([[np.nan, 1.0]], 0)
+    with pytest.raises(ValueError):
+        best_rank(SQUARE, 0, max_rank=0)
+    with pytest.raises(IndexError):
+        best_rank(SQUARE, -1)
+
+
+AWKWARD = {
+    "grid": np.array([[a, b] for a in range(6) for b in range(6)], float),
+    "flat": np.random.default_rng(0).normal(size=(80, 2)) @ np.random.default_rng(1).normal(size=(2, 10)),
+    "outlier": np.vstack([np.random.default_rng(2).normal(size=(80, 4)), [[1e6] * 4]]),
+    "tiny": np.random.default_rng(3).normal(size=(80, 4)) * 1e-8,
+    "far from origin": np.random.default_rng(4).normal(size=(80, 4)) * 1e-3 + 100,
+}
+
+
+@pytest.mark.parametrize("name", AWKWARD)
+def test_awkward_data_agrees_with_linear_programming(name):
+    X = AWKWARD[name]
+    scaled = (X - X.mean(0)) / np.abs(X - X.mean(0)).max()
+    assert [f.dark for f in audit(X)] == [in_hull_lp(scaled, i) for i in range(len(X))]

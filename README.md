@@ -1,12 +1,12 @@
-# darkdocs
+# neverfirst
 
 Finds vectors in a dot-product index that **no query can ever rank first**, and proves it.
 
-If a search or recommendation system scores items by inner product, some items can be impossible to surface. It doesn't matter what the user types: another item always scores at least as high. Retrieval tests won't tell you this, because a test only covers the queries you tried. `darkdocs` covers all of them.
+If a search or recommendation system scores items by inner product, some items can be impossible to surface. It doesn't matter what the user types: another item always scores at least as high. Retrieval tests won't tell you this, because a test only covers the queries you tried. `neverfirst` covers all of them.
 
 ```python
 import numpy as np
-from darkdocs import best_rank
+from neverfirst import best_rank
 
 X = np.array([[1, 1], [1, -1], [-1, 1], [-1, -1], [0.1, 0.0]])
 f = best_rank(X, 4)
@@ -43,7 +43,7 @@ Another 1% in every row share a vector with another document, so they can only t
 - **Not a problem:** cosine similarity or normalised vectors. Every distinct item can then be first for some query. If your index has dark items, normalising fixes it, though it also changes your rankings.
 - **Not covered:** a reachable item can still be one that real users never reach. In the 32-dimension index almost nothing was dark, yet only 571 of the 20,000 documents came first for any of 2,000 real queries.
 
-An audit took about 0.1 to 0.25 seconds per document here.
+An audit took about 0.05 to 0.25 seconds per document here.
 
 ## Install and test
 

@@ -13,7 +13,7 @@ from joblib import Parallel, delayed
 from sklearn.decomposition import TruncatedSVD
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-from darkdocs import best_rank
+from neverfirst import best_rank
 
 
 def run(X, docs, name):

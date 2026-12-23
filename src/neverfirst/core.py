@@ -73,6 +73,10 @@ def best_rank(X, i, max_rank=1, tol=1e-9) -> Finding:
     X = np.asarray(X, dtype=float)
     if X.ndim != 2 or not np.isfinite(X).all():
         raise ValueError("X must be a 2-D array of finite numbers")
+    if not 0 <= i < len(X):
+        raise IndexError(f"document {i} is not in 0..{len(X) - 1}")
+    if max_rank < 1:
+        raise ValueError("max_rank must be at least 1")
     alive = np.ones(len(X), bool)
     alive[i] = False
     certs = []
