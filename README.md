@@ -59,4 +59,4 @@ The geometry is known. [Stolen Probability](https://arxiv.org/abs/2005.02433) sh
 
 ## Author
 
-[Manognya Lokesh Reddy](https://github.com/Manognya86). Built with AI assistance (Claude Code). MIT license.
+[Manognya Lokesh Reddy](https://github.com/Manognya86). Built with AI assistance. MIT license.
